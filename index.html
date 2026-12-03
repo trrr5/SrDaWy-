@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#252a30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SrDaWy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>SrDaWy</title>
+<style>
+:root{--bg1:#343b43;--bg2:#15191e;--panel:#ffffff12;--line:#ffffff2c;--metal1:#e0e4e8;--metal2:#78818a;--ink:#f4f6f8;--accent:#b9c2ca}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,var(--bg1),var(--bg2) 65%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.app{max-width:560px;margin:0 auto;padding:22px 0 28px}.head{display:flex;align-items:center;gap:12px;padding:4px 2px 15px;border-bottom:1px solid #cbd2d955}.mark{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#e5e9ed,#66717c);color:#171b20;font-size:25px;font-weight:900;box-shadow:inset 0 1px 1px #fff8,0 5px 16px #0007}.brand{font-weight:900;font-size:28px;letter-spacing:.4px;background:linear-gradient(#fff,#9da7b1);background-clip:text;color:transparent}.sub{font-size:9px;letter-spacing:3px;color:#aeb7c0;margin-top:2px}.tag{margin-left:auto;border:1px solid #ffffff30;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:800;color:#cdd4da}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0}.tab{border:1px solid var(--line);background:#ffffff0b;color:#dce1e5;border-radius:9px;padding:12px 4px;font-size:12px;font-weight:750}.tab.active{background:linear-gradient(145deg,#e0e4e8,#78818a);color:#171b20;border-color:#fff8}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff18,#ffffff06);border-radius:17px;padding:17px;box-shadow:0 14px 35px #0003}.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#d4dbe1}.small{font-size:10px;letter-spacing:2px;color:#8f9aa4;margin-top:4px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px;font-size:13px;font-weight:700}.preset{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}.preset button,.action{border:1px solid #ffffff28;background:#ffffff10;color:#edf0f2;border-radius:8px;padding:10px 4px;font-size:11px;font-weight:750}.preset button.active,.action.primary{background:linear-gradient(145deg,#e0e4e8,#78818a);color:#171b20;border-color:#fff8}
+input[type=range]{width:100%;accent-color:#c5cdd4}.action{width:100%;padding:14px;margin-top:10px;font-size:13px}.disc{font-size:72px;text-align:center;margin:14px 0;color:#cbd3da;text-shadow:0 7px 20px #0008}.hint{font-size:11px;line-height:1.5;color:#aeb7c0;margin-top:12px}.status{font-size:11px;color:#b9c3cc;text-align:center;margin:14px 4px;min-height:18px}.hide{display:none}.skinlist{display:grid;gap:9px;margin-top:16px}.skin{padding:13px;border:1px solid var(--line);border-radius:9px;background:#ffffff0b;color:white;text-align:left;font-weight:700}.skin.selected{outline:2px solid #c5cdd4}
+input[type=file]{display:none}
+body.blue{--bg1:#173a62;--bg2:#071421;--accent:#8bbce8}body.black{--bg1:#252525;--bg2:#050505}body.chrome{--bg1:#55585b;--bg2:#090a0b}body.silver{--bg1:#343b43;--bg2:#15191e}
+footer{text-align:center;font-size:9px;letter-spacing:2px;color:#7e8993;margin-top:20px}
+</style>
+</head>
+<body class="silver">
+<div class="app">
+<header class="head">
+  <div class="mark" aria-label="Sound symbol">◖♪</div>
+  <div><div class="brand">SrDaWy</div><div class="sub">SOUND CONTROL</div></div>
+  <div class="tag">24-BIT FX</div>
+</header>
+<nav>
+<button class="tab active" data-tab="effects">Effects</button><button class="tab" data-tab="music">Music</button><button class="tab" data-tab="mic">Mic</button><button class="tab" data-tab="skins">Skins</button>
+</nav>
+<section id="effects" class="panel">
+  <div class="eyebrow">EAX ADVANCED HD</div><div class="small">AUDIO EFFECTS</div>
+  <div class="row"><span>Environment</span><span id="presetName">Studio</span></div>
+  <div class="preset"><button class="active" data-preset="studio">Studio</button><button data-preset="room">Room</button><button data-preset="hall">Hall</button><button data-preset="plate">Plate</button></div>
+  <div class="row"><label for="echo">Echo</label><output id="echoVal">15%</output></div><input id="echo" type="range" min="0" max="100" value="15">
+  <div class="row"><label for="reverb">Reverb</label><output id="reverbVal">25%</output></div><input id="reverb" type="range" min="0" max="100" value="25">
+  <div class="hint">These effects process audio played inside SrDaWy. iOS does not allow this page to modify sound from other apps such as Spotify.</div>
+</section>
+<section id="music" class="panel hide">
+  <div class="eyebrow">MUSIC PLAYER</div><div class="small">YOUR LOCAL AUDIO</div>
+  <div class="disc">◉</div>
+  <label class="action primary" for="audioFile" style="display:block;text-align:center">＋ Choose audio file</label><input id="audioFile" type="file" accept="audio/*">
+  <div class="row"><span id="trackName">No track selected</span><span id="time">0:00</span></div>
+  <audio id="player" controls style="width:100%;margin-top:8px"></audio>
+  <div class="row"><label for="volume">Volume</label><output id="volumeVal">80%</output></div><input id="volume" type="range" min="0" max="100" value="80">
+  <button id="playFx" class="action">Enable audio effects</button>
+  <div class="hint">Select a song from the Files app. For best results, keep this page open while playing.</div>
+</section>
+<section id="mic" class="panel hide">
+  <div class="eyebrow">MICROPHONE FX</div><div class="small">LIVE MONITORING</div>
+  <div class="disc">♩</div>
+  <button id="micButton" class="action primary">Start microphone</button>
+  <div class="hint">Safari will ask for microphone permission. Use headphones to avoid feedback. Microphone access requires this page to be hosted securely (HTTPS).</div>
+</section>
+<section id="skins" class="panel hide">
+  <div class="eyebrow">APPEARANCE</div><div class="small">CHANGE BACKGROUND ONLY</div>
+  <div class="skinlist">
+    <button class="skin selected" data-skin="silver">Original Silver</button>
+    <button class="skin" data-skin="black">Dark Metal</button>
+    <button class="skin" data-skin="blue">Deep Blue</button>
+    <button class="skin" data-skin="chrome">Black Chrome</button>
+  </div>
+  <div class="hint">The original Creative logo artwork has not been supplied as a separate image asset yet, so this build uses a temporary sound mark rather than pretending it is the original.</div>
+</section>
+<div class="status" id="status">Ready — choose a section</div>
+<footer>SRDAWY · PERSONAL AUDIO CONSOLE</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));['effects','music','mic','skins'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.tab));}));
+const player=$('#player'); let ctx=null, source=null, delay=null, convolver=null, wet=null, micStream=null, micSource=null, micDelay=null, micWet=null;
+function setStatus(t){$('#status').textContent=t}
+function impulse(ctx,seconds=2,decay=2){let rate=ctx.sampleRate,len=rate*seconds,b=ctx.createBuffer(2,len,rate);for(let c=0;c<2;c++){let d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}return b}
+async function audioContext(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();delay=ctx.createDelay(1);delay.delayTime.value=.22;let fb=ctx.createGain();fb.gain.value=.18;delay.connect(fb);fb.connect(delay);convolver=ctx.createConvolver();convolver.buffer=impulse(ctx);wet=ctx.createGain();wet.gain.value=.25;delay.connect(wet);wet.connect(ctx.destination);convolver.connect(wet);}if(ctx.state==='suspended')await ctx.resume();return ctx}
+$('#audioFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;player.src=URL.createObjectURL(f);$('#trackName').textContent=f.name;setStatus('Loaded: '+f.name)});
+$('#volume').addEventListener('input',e=>{player.volume=e.target.value/100;$('#volumeVal').textContent=e.target.value+'%'});
+player.volume=.8;
+$('#echo').addEventListener('input',e=>{$('#echoVal').textContent=e.target.value+'%';if(delay)delay.delayTime.value=.05+(e.target.value/100)*.45});
+$('#reverb').addEventListener('input',e=>{$('#reverbVal').textContent=e.target.value+'%';if(wet)wet.gain.value=e.target.value/100});
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{$$('[data-preset]').forEach(x=>x.classList.toggle('active',x===b));$('#presetName').textContent=b.textContent;let v={studio:1,room:1.2,hall:3,plate:1.8}[b.dataset.preset];if(ctx&&convolver)convolver.buffer=impulse(ctx,v,2.2);setStatus(b.textContent+' environment selected')}));
+$('#playFx').addEventListener('click',async()=>{try{await audioContext();if(!source){source=ctx.createMediaElementSource(player);let dry=ctx.createGain();dry.gain.value=.9;source.connect(dry);dry.connect(ctx.destination);source.connect(delay);source.connect(convolver)}setStatus('Audio effects enabled for the player')}catch(e){setStatus('Could not enable audio effects in this browser')}});
+$('#micButton').addEventListener('click',async()=>{try{if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;$('#micButton').textContent='Start microphone';setStatus('Microphone stopped');return}await audioContext();micStream=await navigator.mediaDevices.getUserMedia({audio:true});micSource=ctx.createMediaStreamSource(micStream);micDelay=ctx.createDelay(1);micDelay.delayTime.value=.18;micWet=ctx.createGain();micWet.gain.value=.15;micSource.connect(micDelay);micDelay.connect(micWet);micWet.connect(ctx.destination);$('#micButton').textContent='Stop microphone';setStatus('Mic monitoring active — use headphones')}catch(e){setStatus('Mic unavailable: allow permission and use HTTPS')}})
+$$('[data-skin]').forEach(b=>b.addEventListener('click',()=>{document.body.className=b.dataset.skin;$$('[data-skin]').forEach(x=>x.classList.toggle('selected',x===b));setStatus(b.textContent+' selected')}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
